@@ -4,21 +4,27 @@ license="MIT"
 
 [[mods]]
 modId="eye_of_ender"
-version="0.1.0"
-displayName="Eye of Ender: BlackForge"
-authors="Gorbboss / BlackForge"
-description="Unofficial client-side inspection HUD for NeoForge. Inspired by Eye of Ender by carnaleffigy."
+version="1.6.0-port.1"
+displayName="Eye of Ender"
+authors="carnaleffigy"
+credits="Unofficial NeoForge port by Gorbboss / BlackForge"
+logoFile="icon.png"
+logoBlur=false
+description='''An eye that sees what you see. A quiet whisper beside the crosshair: what it is, where it came from, and how to touch it. Nothing more.'''
 
-[[dependencies.eye_of_ender]]
-modId="minecraft"
-type="required"
-versionRange="[1.21.1]"
-ordering="NONE"
-side="CLIENT"
+[[mixins]]
+config="eye_of_ender.mixins.json"
 
 [[dependencies.eye_of_ender]]
 modId="neoforge"
 type="required"
 versionRange="[21.1.269,21.2)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.eye_of_ender]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
 ordering="NONE"
 side="CLIENT"

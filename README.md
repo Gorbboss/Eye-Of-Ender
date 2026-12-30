@@ -1,25 +1,20 @@
-# Eye of Ender • BlackForge
+# Eye of Ender | NeoForge 1.21.1
 
-Unofficial, independently written client HUD inspired by [Eye of Ender by carnaleffigy](https://www.curseforge.com/minecraft/mc-mods/eye-of-ender). No original code or assets are bundled. This is a first playable build, without guaranteed feature parity.
+Unofficial port of [carnaleffigy's Eye of Ender 1.6.0](https://www.curseforge.com/minecraft/mc-mods/eye-of-ender) for the BlackForge client. MIT. This replaces the earlier independent 0.1.0 prototype.
 
-## Install
+## Install and test
 
-Use Java 21, Minecraft 1.21.1 and NeoForge 21.1.269. Add **eye_of_ender-0.1.0-neoforge-1.21.1.jar** to the client mods folder. Remove any other eye_of_ender JAR. Avoid overlapping HUDs like Jade. No extra mod dependencies or server install.
+Use **Java 21**, Minecraft **1.21.1** and **NeoForge 21.1.269**. Place only one Eye of Ender JAR in the client's mods directory. Remove 0.1.0 and avoid overlapping HUD or outline mods for the first test. No server installation is required.
 
-## Test in a disposable world
+Open the Mods menu, select Eye of Ender and choose Config. In Controls, search for Eye of Ender and assign the layout editor key (unbound by default).
 
-1. Look at stone, then a water source with an empty bucket. Check the name, icon and use-key hint.
-2. Look at a villager and an injured mob. Check the trade hint and health bar.
-3. Open and close an oak door. Check that its hint changes. Pan the camera to see the panel tilt.
-4. Fill a single chest with nine stacks. Look at it after closing it. Expect eight stacks and an overflow count when the display has enough space.
-5. Hide the HUD with F1. Open a menu or look into the sky. The overlay should disappear.
+1. Compare blocks, fluids, mobs and held-item actions against the Forge release.
+2. Open a chest, close it and look at it again to check the cached preview.
+3. Check the animated logo, chat motion, item pickups, durability, nameplates, model outlines and widget layout. Save, restart and verify persistence.
+4. Test without shaders first. Repeat with Iris and your preferred shader pack. Test Curios separately if installed.
 
-After first launch, edit `config/eye_of_ender.properties` and restart. Toggle enabled, tilt, fluids, contents, actions, modName or health. Adjust top (GUI pixels) and scale (0.5–2).
+## Provenance and build
 
-## Limits
+Original Forge 1.20.1 binary SHA-256: `ae668332d81f6fdb9e3adf20fda05a776a94843186c67e5b44a2516ec50583d3`. Recovered with Mojang names and IntelliJ FernFlower. The Java files retain decompiler-generated local names. The original language files, icon and animated logo are preserved. Changes include client registration, GUI layers, partial ticks, rendering APIs, item components, capabilities, maps, NeoForge settings and Iris detection.
 
-Hints cover common vanilla actions and do not simulate interactions. The inventory preview samples loaded vanilla containers four times per second on the integrated server, skipping locked or ungenerated loot. A double chest shows only the targeted half. No remote multiplayer inventory queries. Labels for actions are English. This build has no in-game config screen.
-
-## Build
-
-Use JDK 21 and Gradle 8.14.3. Run `gradle build` in the project root. The output goes to `build/libs`. The initial binary was compiled directly against PrismLauncher's NeoForge 21.1.269 client libraries.
+For a development build use JDK 21 and Gradle 8.14.3, then run `gradle build`. The output is in `build/libs`. The initial test binary was built with javac and PrismLauncher's installed NeoForge libraries. Class verification and config initialization passed. In-game parity and the Gradle build remain untested.

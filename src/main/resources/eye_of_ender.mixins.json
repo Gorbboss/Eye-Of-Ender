@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.carnaleffigy.eyeofender.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "priority": 2000,
+  "mixins": [],
+  "client": [
+    "nameplates.EntityRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
