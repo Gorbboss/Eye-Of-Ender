@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="eye_of_ender"
+version="0.1.0"
+displayName="Eye of Ender: BlackForge"
+authors="Gorbboss / BlackForge"
+description="Unofficial client-side inspection HUD for NeoForge. Inspired by Eye of Ender by carnaleffigy."
+
+[[dependencies.eye_of_ender]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.eye_of_ender]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.269,21.2)"
+ordering="NONE"
+side="CLIENT"
