@@ -288,7 +288,13 @@ public final class MobHud {
          }
       }
 
-      if (var18 >= 2) {
+      if (var18 < 2 || var14 > var4 || var16 < 0 || var15 > var5 || var17 < 0) {
+         var14 = var4 / 2f - 8;
+         var16 = var4 / 2f + 8;
+         var15 = var5 / 2f - 8;
+         var17 = var5 / 2f + 8;
+      }
+      {
          float width = var16 - var14;
          float height = var17 - var15;
          float centreX = (var14 + var16) / 2.0F;
@@ -352,6 +358,7 @@ public final class MobHud {
 
          int height = info.actions().size() * 11 - 2;
          float scale = hudScale * (boxW < 28.0F ? 0.6F : 0.68F);
+         scale = Math.min(scale, Math.min((screenW - 8f) / (width + 8f), (screenH - 8f) / (height + 6f)));
          float paneW = (float)width * scale;
          float paneH = (float)height * scale;
          boolean beside = boxW < paneW * 1.4F || boxH < paneH * 2.2F;

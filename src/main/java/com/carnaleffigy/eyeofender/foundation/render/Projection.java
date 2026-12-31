@@ -25,11 +25,12 @@ public final class Projection {
          TMP.set((float)(x - camera.x), (float)(y - camera.y), (float)(z - camera.z), 1.0F);
          VIEW.transform(TMP);
          PROJECTION.transform(TMP);
-         if (TMP.w <= 0.05F) {
+         if (!TMP.isFinite() || TMP.w <= 0.05F) {
             return false;
          } else {
             float nx = TMP.x / TMP.w;
             float ny = TMP.y / TMP.w;
+            if (!Float.isFinite(nx) || !Float.isFinite(ny)) return false;
             out[0] = (nx * 0.5F + 0.5F) * guiWidth;
             out[1] = (0.5F - ny * 0.5F) * guiHeight;
             return true;

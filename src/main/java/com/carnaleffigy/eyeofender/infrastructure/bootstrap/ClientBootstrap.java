@@ -110,7 +110,7 @@ public final class ClientBootstrap {
 
    private static void onRenderLevel(RenderLevelStageEvent event) {
       if (event.getStage() == Stage.AFTER_TRANSLUCENT_BLOCKS && !ShaderPacks.renderingShadows()) {
-         Projection.capture(event.getProjectionMatrix(), event.getPoseStack().last().pose(), event.getCamera().getPosition());
+         Projection.capture(event.getProjectionMatrix(), event.getModelViewMatrix(), event.getCamera().getPosition());
          OutlineRenderer.onRenderLevel(event);
          MobBars.onRenderLevel(event);
       }

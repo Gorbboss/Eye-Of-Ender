@@ -58,7 +58,7 @@ public final class EyeHud {
       } else if (next.sameTarget(info)) {
          info = next;
          live = true;
-      } else if (!settled || info != null && !(alpha < 0.05F)) {
+      } else if (!settled) {
          live = false;
       } else {
          info = next;
@@ -138,9 +138,14 @@ public final class EyeHud {
                }
             }
 
-            if (seen < 4) {
-               if (!Projection.project((box.minX + box.maxX) / 2.0, box.maxY, (box.minZ + box.maxZ) / 2.0, (float)screenW, (float)screenH, P)) {
-                  return;
+            if (seen < 4 || minX > screenW || maxX < 0 || sumY < 0 || sumY > screenH * seen) {
+               // The top of a close target may be behind the near plane.
+               var hit = mc.hitResult;
+               var point = hit == null ? box.getCenter() : hit.getLocation();
+               if (!Projection.project(point.x, point.y, point.z, screenW, screenH, P)
+                     || P[0] < 0 || P[0] > screenW || P[1] < 0 || P[1] > screenH) {
+                  P[0] = screenW * 0.5F;
+                  P[1] = screenH * 0.5F;
                }
 
                minX = maxX = P[0];
@@ -153,6 +158,7 @@ public final class EyeHud {
             float scale = (float)(double)EoeConfig.HUD_SCALE.get();
             int w = measureWidth(font);
             int h = measureHeight();
+            scale = Math.min(scale, Math.min((screenW - 4f) / (w + 8f), (screenH - 4f) / (h + 6f)));
             float W = (float)w * scale;
             float H = (float)h * scale;
             boolean right = true;
@@ -179,8 +185,9 @@ public final class EyeHud {
             float slide = (1.0F - Motion.pop(pop)) * 6.0F * (right ? -1.0F : 1.0F);
             float a = Motion.inOut(alpha) * (0.15F + 0.85F * ease);
             if (!(a < 0.02F)) {
-               float drawX = sx + slide;
+               float drawX = clamp(sx + slide, 2 + 3 * scale, screenW - W - 2 - 4 * scale);
                float drawY = sy + (live ? 0.0F : (1.0F - alpha) * 3.0F * scale);
+               drawY = clamp(drawY, 2 + 3 * scale, screenH - H - 2 - 3 * scale);
                if ((Boolean)EoeConfig.SHOW_CONNECTOR.get()) {
                   int ax = Math.round(clamp(right ? maxX : minX, 1.0F, (float)(screenW - 2)));
                   int ay = Math.round(clamp(anchorY, 1.0F, (float)(screenH - 2)));
